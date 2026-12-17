@@ -16,7 +16,7 @@ export const profile = {
   phoneHref: 'tel:+919879833165',
   github: 'https://github.com/patelraj2002',
   linkedin: 'https://www.linkedin.com/in/rajchovatiya/',
-  instagram: 'https://www.instagram.com/ptl.raj_02/',
+  instagram: 'https://www.instagram.com/rawraj.xyz/',
   resume: media('resume/Raj_Chovatiya_Resume.pdf'),
 }
 
