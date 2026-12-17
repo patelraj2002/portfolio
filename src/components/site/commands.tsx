@@ -2,6 +2,7 @@ import { AtSign, Briefcase, FileText, FolderOpen, Hash, Mail, Moon, Palette, Pho
 import { FaGithub, FaInstagram, FaLinkedinIn } from 'react-icons/fa6'
 import type { CommandItem } from '@/components/kokonutui/action-search-bar'
 import { profile, projects } from '@/content'
+import { closeIslandThen, scrollToSection } from '@/lib/island'
 import { type AccentId, accents, applyAccent, applyTheme, currentTheme } from '@/lib/look'
 
 export const commands: CommandItem[] = [
@@ -42,17 +43,25 @@ export const commands: CommandItem[] = [
 
 export const openProject = (i: number) => window.dispatchEvent(new CustomEvent('open-project', { detail: i }))
 
-export async function runCommand(item: CommandItem) {
+export function runCommand(item: CommandItem) {
+  const id = item.id
   if (item.href) {
     window.open(item.href, '_blank', 'noopener,noreferrer')
-    return
-  }
-  const id = item.id
-  if (id.startsWith('go-')) document.getElementById(id.slice(3))?.scrollIntoView({ behavior: 'smooth' })
-  else if (id.startsWith('project-')) openProject(Number(id.slice(8)))
-  else if (id.startsWith('accent-')) applyAccent(id.slice(7) as AccentId)
-  else if (id === 'theme') applyTheme(currentTheme() === 'dark' ? 'light' : 'dark')
-  else if (id === 'copy-email') await navigator.clipboard?.writeText(profile.email).catch(() => {})
-  else if (id === 'call') window.location.href = profile.phoneHref
-  window.dispatchEvent(new CustomEvent('island', { detail: false }))
+    closeIslandThen()
+  } else if (id.startsWith('go-')) closeIslandThen(() => scrollToSection(id.slice(3)))
+  else if (id.startsWith('project-')) closeIslandThen(() => openProject(Number(id.slice(8))))
+  else if (id.startsWith('accent-')) {
+    applyAccent(id.slice(7) as AccentId)
+    closeIslandThen()
+  } else if (id === 'theme') {
+    applyTheme(currentTheme() === 'dark' ? 'light' : 'dark')
+    closeIslandThen()
+  } else if (id === 'copy-email') {
+    navigator.clipboard?.writeText(profile.email).catch(() => {})
+    closeIslandThen()
+  } else if (id === 'call') {
+    closeIslandThen(() => {
+      window.location.href = profile.phoneHref
+    })
+  } else closeIslandThen()
 }

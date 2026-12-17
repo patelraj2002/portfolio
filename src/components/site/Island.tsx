@@ -5,6 +5,7 @@ import ActionSearchBar from '@/components/kokonutui/action-search-bar'
 import { nav } from '@/content'
 import { useLook } from '@/hooks/useLook'
 import { accents, applyAccent, applyTheme, currentAccent, currentTheme } from '@/lib/look'
+import { closeIslandThen, flushIsland, scrollToSection, setIslandOpen } from '@/lib/island'
 import { cn } from '@/lib/utils'
 import { commands, runCommand } from './commands'
 
@@ -44,23 +45,31 @@ export function Island() {
         e.preventDefault()
         setOpen((o) => !o)
       }
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key === 'Escape') {
+        // Let Escape close open search results first, then the menu.
+        const t = e.target
+        if (t instanceof HTMLElement && t.getAttribute('role') === 'combobox' && t.getAttribute('aria-expanded') === 'true') return
+        setOpen(false)
+      }
     }
     const onIsland = (e: Event) => setOpen(Boolean((e as CustomEvent).detail))
     const onDown = (e: PointerEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
     }
-    window.addEventListener('keydown', onKey)
+    // Capture, so ⌘K always opens and closes the whole menu, even while the
+    // search box inside it has focus.
+    window.addEventListener('keydown', onKey, true)
     window.addEventListener('island', onIsland)
     window.addEventListener('pointerdown', onDown)
     return () => {
-      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('keydown', onKey, true)
       window.removeEventListener('island', onIsland)
       window.removeEventListener('pointerdown', onDown)
     }
   }, [])
 
   useEffect(() => {
+    setIslandOpen(open)
     if (!open) return
     const t = setTimeout(() => ref.current?.querySelector<HTMLInputElement>('input')?.focus(), 260)
     return () => clearTimeout(t)
@@ -72,7 +81,7 @@ export function Island() {
   return (
     <div className="fixed top-3 left-1/2 z-[70] -translate-x-1/2" ref={ref}>
       <motion.div
-        className="dark overflow-visible bg-[#121211] text-[#efece5] shadow-[0_18px_50px_-18px_rgb(0_0_0/0.6)] ring-1 ring-white/10"
+        className="dark overflow-hidden bg-[#121211] text-[#efece5] shadow-[0_18px_50px_-18px_rgb(0_0_0/0.6)] ring-1 ring-white/10"
         layout
         style={{ borderRadius: open ? 26 : 999 }}
         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
@@ -107,7 +116,7 @@ export function Island() {
           <kbd className="rounded-full bg-white/10 px-2 py-1 font-mono text-[10px] text-white/70">⌘K</kbd>
         </motion.button>
 
-        <AnimatePresence>
+        <AnimatePresence onExitComplete={flushIsland}>
           {open && (
             <motion.div
               animate={{ opacity: 1, height: 'auto', filter: 'blur(0px)' }}
@@ -116,7 +125,7 @@ export function Island() {
               initial={{ opacity: 0, height: 0, filter: 'blur(6px)' }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="space-y-4 px-3 pt-1 pb-3">
+              <div className="max-h-[calc(100dvh-4.5rem)] space-y-4 overflow-y-auto overscroll-contain px-3 pt-1 pb-3">
                 <nav className="grid grid-cols-3 gap-1" aria-label="Sections">
                   {nav.map((n, i) => (
                     <a
@@ -126,7 +135,10 @@ export function Island() {
                       )}
                       href={`#${n.id}`}
                       key={n.id}
-                      onClick={() => setOpen(false)}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        closeIslandThen(() => scrollToSection(n.id))
+                      }}
                     >
                       <span className="font-mono text-[10px] text-white/40">0{i}</span>
                       {n.label}
@@ -136,6 +148,7 @@ export function Island() {
                 <ActionSearchBar
                   className="max-w-none"
                   defaultRecent={['projects', 'copy-email']}
+                  inline
                   items={commands}
                   label="Search the site"
                   onSelect={runCommand}

@@ -82,6 +82,11 @@ export interface ActionSearchBarProps {
    * `true` to take ⌘K page-wide whenever the palette is on screen.
    */
   shortcut?: boolean;
+  /**
+   * Render the results in the page flow instead of floating over what sits
+   * below, so a container (a menu, a card) grows to hold them.
+   */
+  inline?: boolean;
   label?: string;
   placeholder?: string;
   className?: string;
@@ -501,6 +506,7 @@ function ActionSearchBar({
   onOpenChange,
   defaultOpen = false,
   shortcut = false,
+  inline = false,
   label = "Search commands",
   placeholder = "Search or jump to…",
   className,
@@ -925,7 +931,11 @@ function ActionSearchBar({
     // biome-ignore lint/a11y/noStaticElementInteractions: focusout from the whole palette closes it
     // biome-ignore lint/a11y/noNoninteractiveElementInteractions: same focusout handler
     <div
-      className={cn("relative h-[46px] w-full max-w-md", className)}
+      className={cn(
+        "relative w-full max-w-md",
+        inline ? "min-h-[46px]" : "h-[46px]",
+        className
+      )}
       onBlur={handleBlur}
       onPointerEnter={(e) => {
         hoverRef.current = e.pointerType === "mouse";
@@ -937,7 +947,8 @@ function ActionSearchBar({
     >
       <div
         className={cn(
-          "@container/palette absolute inset-x-0 top-0 z-30 overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950",
+          "@container/palette overflow-hidden rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950",
+          inline ? "relative" : "absolute inset-x-0 top-0 z-30",
           open
             ? "shadow-[0_16px_40px_-16px_rgb(0_0_0/0.2)] dark:shadow-[0_16px_40px_-16px_rgb(0_0_0/0.7)]"
             : "shadow-xs"
