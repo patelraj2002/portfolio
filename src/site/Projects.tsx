@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Plus } from 'lucide-react'
 import { featuredCount, projects } from '@/content'
 import { cn } from '@/lib/utils'
+import { openShot } from '@/site/Lightbox'
 
 /** Other parts of the page ask for a project to open with this event. */
 export const OPEN_PROJECT = 'open-project'
@@ -50,6 +51,17 @@ export function Projects() {
                 </span>
                 <span className="mt-1 line-clamp-2 block text-[0.82rem] leading-6 text-fg-2">{p.description}</span>
               </button>
+              {p.images[0] && (
+                <button
+                  type="button"
+                  tabIndex={-1}
+                  aria-hidden
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  className="mt-0.5 hidden h-11 w-16 shrink-0 overflow-hidden rounded-md border border-line bg-panel sm:block"
+                >
+                  <img src={p.images[0].src} alt="" loading="lazy" className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                </button>
+              )}
               <div className="flex shrink-0 items-center gap-1 pt-0.5 text-fg-3">
                 {p.link && (
                   <a
@@ -100,15 +112,22 @@ export function Projects() {
                     {p.images.length > 0 && (
                       <div className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:thin]">
                         {p.images.map((im) => (
-                          <img
+                          <button
                             key={im.src}
-                            src={im.src}
-                            width={im.width}
-                            height={im.height}
-                            alt={`${p.title} screenshot`}
-                            loading="lazy"
-                            className="h-44 w-auto shrink-0 snap-start rounded-md border border-line bg-panel object-cover"
-                          />
+                            type="button"
+                            onClick={() => openShot({ ...im, caption: p.title })}
+                            aria-label={`View ${p.title} screenshot full size`}
+                            className="shrink-0 snap-start overflow-hidden rounded-md border border-line bg-panel"
+                          >
+                            <img
+                              src={im.src}
+                              width={im.width}
+                              height={im.height}
+                              alt={`${p.title} screenshot`}
+                              loading="lazy"
+                              className="h-44 w-auto object-cover transition-transform duration-500 hover:scale-[1.03]"
+                            />
+                          </button>
                         ))}
                       </div>
                     )}

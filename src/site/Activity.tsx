@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'motion/react'
 import { profile } from '@/content'
+import snapshot from '@/contributions.json'
 
 type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }
 
@@ -27,8 +28,8 @@ function toWeeks(days: Day[]) {
 }
 
 export function Activity() {
-  const [days, setDays] = useState<Day[] | null>(null)
-  const [failed, setFailed] = useState(false)
+  // Starts from a saved copy so the graph always shows, then swaps in live data when it loads.
+  const [days, setDays] = useState<Day[] | null>(snapshot.contributions as Day[])
 
   useEffect(() => {
     const ctl = new AbortController()
@@ -36,10 +37,9 @@ export function Activity() {
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((j: { contributions?: Day[] }) => {
         if (j.contributions?.length) setDays(j.contributions)
-        else setFailed(true)
       })
       .catch(() => {
-        if (!ctl.signal.aborted) setFailed(true)
+        /* keep the saved copy */
       })
     return () => ctl.abort()
   }, [])
@@ -58,7 +58,7 @@ export function Activity() {
     return out
   }, [weeks])
 
-  if (failed)
+  if (!days)
     return (
       <p className="text-sm text-fg-3">
         The commit graph didn't load just now. It's always on{' '}
@@ -108,7 +108,7 @@ export function Activity() {
         </div>
       </div>
       <figcaption className="mt-3 flex items-center justify-between font-mono text-[0.66rem] text-fg-3">
-        <span>{days ? `${total.toLocaleString('en-IN')} contributions` : 'Loading…'}</span>
+        <span>{days ? `${total.toLocaleString('en-IN')} contributions in the last year` : 'Loading…'}</span>
         <span className="flex items-center gap-1">
           less
           {[0, 1, 2, 3, 4].map((l) => (

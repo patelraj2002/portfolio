@@ -6,8 +6,10 @@ import { Activity } from '@/site/Activity'
 import { BlogIndex, PostList, PostPage } from '@/site/Blog'
 import { Education, Experience } from '@/site/Experience'
 import { Footer } from '@/site/Footer'
+import { Gallery } from '@/site/Gallery'
 import { Header } from '@/site/Header'
 import { Hero } from '@/site/Hero'
+import { Lightbox } from '@/site/Lightbox'
 import { Palette } from '@/site/Palette'
 import { Projects } from '@/site/Projects'
 import { blogHref, parse, useHash } from '@/site/route'
@@ -62,6 +64,10 @@ function Home() {
 
       <Section id="work" label="Selected projects" note="Open one to see how it works.">
         <Projects />
+      </Section>
+
+      <Section id="screens" label="Screens" note="From projects I've built. Tap one to see it full size.">
+        <Gallery />
       </Section>
 
       <Section id="experience" label="Experience" note="Where I've worked.">
@@ -137,6 +143,7 @@ export default function App() {
       </main>
       <Footer />
       <Palette open={palette} onClose={() => setPalette(false)} />
+      <Lightbox />
     </>
   )
 }
