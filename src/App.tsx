@@ -1,16 +1,16 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { motion } from 'motion/react'
-import { stack } from '@/content'
+import { projects, projectSlug, stack } from '@/content'
 import { posts } from '@/posts'
 import { Activity } from '@/site/Activity'
 import { BlogIndex, PostList, PostPage } from '@/site/Blog'
 import { Education, Experience } from '@/site/Experience'
 import { Footer } from '@/site/Footer'
-import { Gallery } from '@/site/Gallery'
 import { Header } from '@/site/Header'
 import { Hero } from '@/site/Hero'
 import { Lightbox } from '@/site/Lightbox'
 import { Palette } from '@/site/Palette'
+import { ProjectPage } from '@/site/ProjectPage'
 import { Projects } from '@/site/Projects'
 import { blogHref, parse, useHash } from '@/site/route'
 import { Section } from '@/site/Section'
@@ -62,12 +62,8 @@ function Home() {
         <PostList limit={3} />
       </Section>
 
-      <Section id="work" label="Selected projects" note="Open one to see how it works.">
+      <Section id="work" label="Selected projects" note="Open one for the full story and photos.">
         <Projects />
-      </Section>
-
-      <Section id="screens" label="Screens" note="From projects I've built. Tap one to see it full size.">
-        <Gallery />
       </Section>
 
       <Section id="experience" label="Experience" note="Where I've worked.">
@@ -124,7 +120,9 @@ export default function App() {
     document.title =
       route.page === 'post'
         ? `${posts.find((p) => p.slug === route.slug)?.title ?? 'Post'} · Raj Chovatiya`
-        : titles[route.page]
+        : route.page === 'project'
+          ? `${projects.find((p) => projectSlug(p) === route.slug)?.title ?? 'Project'} · Raj Chovatiya`
+          : titles[route.page]
   }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
@@ -140,6 +138,7 @@ export default function App() {
         {route.page === 'home' && <Home />}
         {route.page === 'blog' && <BlogIndex />}
         {route.page === 'post' && <PostPage slug={route.slug} />}
+        {route.page === 'project' && <ProjectPage slug={route.slug} />}
       </main>
       <Footer />
       <Palette open={palette} onClose={() => setPalette(false)} />

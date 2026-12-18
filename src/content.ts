@@ -215,6 +215,13 @@ export const projects: Project[] = [
   },
 ]
 
+/** The address part for a project's own page, made from its title. */
+export const projectSlug = (p: Project) =>
+  p.title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+
 /** How many projects show before "See all". */
 export const featuredCount = 6
 

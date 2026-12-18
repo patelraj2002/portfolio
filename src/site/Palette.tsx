@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa6'
-import { ArrowUpRight, BookOpen, Briefcase, GraduationCap, Newspaper, Copy, FileText, FolderGit2, Home, Images, Layers, Mail, Moon, Phone, Search, Sparkles } from 'lucide-react'
-import { profile, projects } from '@/content'
+import { ArrowUpRight, BookOpen, Briefcase, GraduationCap, Newspaper, Copy, FileText, FolderGit2, Home, Layers, Mail, Moon, Phone, Search, Sparkles } from 'lucide-react'
+import { profile, projects, projectSlug } from '@/content'
 import { posts } from '@/posts'
-import { blogHref, postHref } from './route'
+import { blogHref, postHref, projectHref } from './route'
 import { cn } from '@/lib/utils'
-import { openProject } from './Projects'
 import { toggleTheme } from './theme'
 
 type Item = {
@@ -38,7 +37,6 @@ function buildItems(): Item[] {
     { id: 'n-home', group: 'Navigation', label: 'Home', hint: 'Back to the top', icon: <Home className="size-4" />, run: () => scrollTo('top') },
     { id: 'n-activity', group: 'Navigation', label: 'GitHub activity', hint: 'A year of commits', icon: <Sparkles className="size-4" />, run: () => scrollTo('activity') },
     { id: 'n-work', group: 'Navigation', label: 'Projects', hint: 'Selected work', icon: <FolderGit2 className="size-4" />, run: () => scrollTo('work') },
-    { id: 'n-screens', group: 'Navigation', label: 'Screens', hint: 'Screenshots from projects', icon: <Images className="size-4" />, run: () => scrollTo('screens') },
     { id: 'n-exp', group: 'Navigation', label: 'Experience', hint: 'Where I have worked', icon: <Briefcase className="size-4" />, run: () => scrollTo('experience') },
     { id: 'n-stack', group: 'Navigation', label: 'Stack', hint: 'What I build with', icon: <Layers className="size-4" />, run: () => scrollTo('stack') },
     { id: 'n-edu', group: 'Navigation', label: 'Education', hint: 'Degrees and certifications', icon: <GraduationCap className="size-4" />, run: () => scrollTo('education') },
@@ -59,7 +57,7 @@ function buildItems(): Item[] {
       hint: p.tags.slice(0, 2).join(' · '),
       keywords: p.tags.join(' ') + ' ' + (p.kind ?? ''),
       icon: <FolderGit2 className="size-4" />,
-      run: () => openProject(n),
+      run: () => (window.location.hash = projectHref(projectSlug(p))),
     })),
     { id: 's-gh', group: 'Social', label: 'GitHub', hint: 'View my GitHub profile', icon: <FaGithub className="size-4" />, external: true, run: () => go(profile.github) },
     { id: 's-li', group: 'Social', label: 'LinkedIn', hint: 'Connect on LinkedIn', icon: <FaLinkedin className="size-4" />, external: true, run: () => go(profile.linkedin) },
