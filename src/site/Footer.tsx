@@ -6,6 +6,7 @@ const col = [
     title: 'General',
     links: [
       { label: 'Home', href: '#top' },
+      { label: 'About', href: '#about' },
       { label: 'Blog', href: '#/blog' },
       { label: 'Projects', href: '#work' },
       { label: 'Experience', href: '#experience' },

@@ -87,7 +87,7 @@ export const projects: Project[] = [
     title: 'Multi-Agent HR Assistant',
     kind: 'Mehta Softech',
     description:
-      'A LangGraph assistant where a router and 5 dispatcher agents orchestrate 80+ tools over 350+ HR APIs for attendance, payroll and leave, with RAG over HR policies.',
+      'A LangGraph assistant used by 10,000+ employees, where a router and 5 dispatcher agents orchestrate 80+ tools over 350+ HR APIs for attendance, payroll and leave, with RAG over HR policies.',
     useCase:
       "An HR platform has hundreds of features spread across many screens. This assistant lets employees and HR teams ask for what they need in plain language, such as checking attendance, applying for leave, looking up a payroll detail or reading a policy, and get it done in one chat.",
     flow: [
@@ -108,7 +108,7 @@ export const projects: Project[] = [
     title: 'Mitoo Hire: AI Voice Interviewer',
     kind: 'Mehta Softech',
     description:
-      'A real-time interview agent for an applicant tracking system. It holds spoken, multilingual interviews with candidates in one live voice loop.',
+      'A real-time interview agent for an applicant tracking system that has run 500+ candidate interviews. It holds spoken, multilingual interviews in one live voice loop.',
     useCase:
       "Recruiters spend hours on first-round screening calls. Mitoo Hire’s AI interviewer holds that first spoken interview with each candidate, in more than one language, so recruiters can spend their time on the candidates who fit.",
     flow: [
@@ -151,7 +151,7 @@ export const projects: Project[] = [
     title: 'Mitoo Radar: AI Email Radar',
     kind: 'Mehta Softech · built solo',
     description:
-      'A multi-account email platform with LLM classification, summaries, reply drafting and hybrid search. I built it solo in 1.5 weeks.',
+      'A multi-account email platform with LLM classification, summaries, reply drafting and hybrid search, now used by 1,500+ users. I built it solo in 1.5 weeks.',
     useCase:
       "People who handle several email accounts lose time sorting every message and can miss the ones that matter. Mitoo Radar brings every account into one place, flags what needs attention, summarises long emails and drafts replies.",
     flow: [
@@ -173,7 +173,7 @@ export const projects: Project[] = [
     title: 'AI Calling Agent',
     kind: 'Mehta Softech',
     description:
-      'An inbound and outbound appointment-booking caller with real-time audio streaming, calendar integration and stateful multi-turn conversations.',
+      'An inbound and outbound appointment-booking caller that has handled 10,000+ calls, with real-time audio streaming, calendar integration and stateful multi-turn conversations.',
     useCase:
       "Businesses that run on appointments miss calls and spend staff time booking slots by phone. This agent answers incoming calls and makes outgoing ones, talks with callers naturally and books the appointment straight into the calendar.",
     flow: [
@@ -189,7 +189,7 @@ export const projects: Project[] = [
     title: 'AI + Human Support Chat',
     kind: 'Mehta Softech',
     description:
-      'An embeddable support widget with RAG answers, live WebSocket handover to human agents and end-to-end encrypted messaging, for the multi-tenant Mitoo suite.',
+      'An embeddable support widget that has resolved 15,000+ support issues, with RAG answers, live WebSocket handover to human agents and end-to-end encrypted messaging, for the multi-tenant Mitoo suite.',
     useCase:
       "Companies need to answer customer questions quickly without a person on every chat. This widget answers common questions from the company’s own content and hands the chat to a human agent when needed, with messages encrypted end to end.",
     flow: [
@@ -258,7 +258,7 @@ export const projects: Project[] = [
     title: 'Industrial Anomaly Detection Pipeline',
     kind: 'Grabsolve Infotech',
     description:
-      'TensorFlow autoencoder and PaDiM models with real-time GPU inference on 1,000+ products an hour, Docker deployment and automated threshold alerts.',
+      'TensorFlow autoencoder and PaDiM models with real-time GPU inference on 1,000+ products an hour, cutting manual inspection effort by 96%, with Docker deployment and automated threshold alerts.',
     useCase:
       "On a production line, checking every product for defects by eye is slow and things get missed. This pipeline checks each product automatically as it passes and raises an alert when one looks wrong.",
     flow: [
@@ -268,7 +268,7 @@ export const projects: Project[] = [
       "When the difference crosses a set threshold, an alert goes out",
     ],
     tags: ['TensorFlow', 'Autoencoder', 'PaDiM', 'Docker'],
-    images: [img('p1-1', 1600, 1063), img('p1-2', 1500, 500), img('p1-3', 408, 442)],
+    images: [img('p1-1', 2235, 1485), img('p1-2', 1500, 500), img('p1-3', 408, 442)],
   },
   {
     title: 'NeuralBlack: Medical Diagnostics AI',
@@ -282,7 +282,7 @@ export const projects: Project[] = [
       "The result shows in real time",
     ],
     tags: ['PyTorch', 'Computer Vision', 'ResNet50', 'Healthcare'],
-    images: [img('p2-1', 512, 512), img('p2-2', 1321, 1101), img('p2-3', 1600, 806), img('p2-4', 387, 278)],
+    images: [img('p2-1', 512, 512), img('p2-2', 1321, 1101), img('p2-3', 1920, 967), img('p2-4', 387, 278)],
   },
   {
     title: 'YouTube Content Analysis Platform',
@@ -326,7 +326,7 @@ export const projects: Project[] = [
       "A chart shows how often each object appeared",
     ],
     tags: ['YOLOv5', 'Object Detection', 'Automation'],
-    images: [img('p5-1', 1600, 900), img('p5-2', 1600, 900)],
+    images: [img('p5-1', 1920, 1080), img('p5-2', 1920, 1080)],
   },
   {
     title: 'Model Comparison & Deployment',
@@ -362,10 +362,10 @@ export const experience = [
     period: 'Oct 2025 – Present',
     current: true,
     points: [
-      'Multi-agent HR assistant on LangGraph: a router and 5 dispatcher agents over 80+ tools and 350+ HR APIs, at 95% intent accuracy on a regression set re-run after every change.',
-      'Real-time AI voice interviewer on LiveKit with interruption handling, turn-taking and fallback recovery, running multilingual interviews on Claude and Sarvam AI.',
-      'Inbound and outbound appointment-booking calling agent with real-time audio streaming and calendar integration.',
-      'AI Email Radar, built solo in 1.5 weeks, and an AI + human support chat with live handover for the Mitoo suite.',
+      'Multi-agent HR assistant on LangGraph, used by 10,000+ employees: a router and 5 dispatcher agents over 80+ tools and 350+ HR APIs, at 95% intent accuracy on a regression set re-run after every change.',
+      'Real-time AI voice interviewer on LiveKit that has run 500+ candidate interviews, with interruption handling, turn-taking and fallback recovery, in multiple languages on Claude and Sarvam AI.',
+      'Inbound and outbound appointment-booking calling agent that has handled 10,000+ calls, with real-time audio streaming and calendar integration.',
+      'AI Email Radar, built solo in 1.5 weeks and now used by 1,500+ users, and an AI + human support chat that has resolved 15,000+ issues.',
     ],
   },
   {
@@ -375,7 +375,7 @@ export const experience = [
     period: 'May 2024 – Sep 2025',
     points: [
       'RAG and document classification over 50,000+ financial documents a month, at 90% accuracy with sub-second vector search.',
-      'Autoencoder and PaDiM defect detection with real-time GPU inference on 1,000+ products an hour.',
+      'Autoencoder and PaDiM defect detection with real-time GPU inference on 1,000+ products an hour, cutting manual inspection effort by 96%.',
       'OCR pipelines processing 10,000+ documents a month.',
     ],
   },

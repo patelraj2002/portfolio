@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa6'
-import { ArrowUpRight, BookOpen, Briefcase, GraduationCap, Newspaper, Copy, FileText, FolderGit2, Home, Layers, Mail, Moon, Phone, Search, Sparkles } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Briefcase, GraduationCap, Newspaper, Copy, FileText, FolderGit2, Home, Layers, Mail, Moon, Phone, Search, Sparkles, User } from 'lucide-react'
 import { profile, projects, projectSlug } from '@/content'
 import { posts } from '@/posts'
 import { blogHref, postHref, projectHref } from './route'
@@ -35,6 +35,7 @@ const go = (href: string) => window.open(href, '_blank', 'noopener,noreferrer')
 function buildItems(): Item[] {
   return [
     { id: 'n-home', group: 'Navigation', label: 'Home', hint: 'Back to the top', icon: <Home className="size-4" />, run: () => scrollTo('top') },
+    { id: 'n-about', group: 'Navigation', label: 'About', hint: 'Who I am', icon: <User className="size-4" />, run: () => scrollTo('about') },
     { id: 'n-activity', group: 'Navigation', label: 'GitHub activity', hint: 'A year of commits', icon: <Sparkles className="size-4" />, run: () => scrollTo('activity') },
     { id: 'n-work', group: 'Navigation', label: 'Projects', hint: 'Selected work', icon: <FolderGit2 className="size-4" />, run: () => scrollTo('work') },
     { id: 'n-exp', group: 'Navigation', label: 'Experience', hint: 'Where I have worked', icon: <Briefcase className="size-4" />, run: () => scrollTo('experience') },
