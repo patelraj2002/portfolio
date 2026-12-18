@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa6'
 import { FileText, Mail } from 'lucide-react'
-import { education, experience, profile } from '@/content'
+import { experience, profile } from '@/content'
 import { useReduced } from '@/hooks/useReduced'
 
 const B = ({ children }: { children: ReactNode }) => <strong className="font-medium text-fg">{children}</strong>
@@ -77,14 +77,17 @@ export function Hero() {
         transition={{ delay: 0.45, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
         <p>
-          I build <B>scalable AI systems</B> and seamless <B>digital experiences</B>, specializing in{' '}
-          <B>Artificial Intelligence</B>, <B>Software Development</B> and <B>Vibe Coding</B>, and turning complex data
-          into intelligent, user-centric solutions.
+          AI Engineer with <B>2.5+ years</B> shipping production LLM systems. I've built a <B>multi-agent</B> HR
+          assistant with 5 agents and 80+ tools at 95% intent accuracy, two production <B>voice agents</B> on LiveKit,
+          and <B>RAG</B> over 50,000+ financial documents a month.
         </p>
         <p>
-          I'm an {now?.role} at <B>{now?.org}</B> in <B>🇮🇳 India</B>, with an {education.degree.replace(/ \(.*\)/, '')}{' '}
-          from {education.school.replace('Institute of Technology, ', '')}. I'm open to new collaborations and
-          challenging projects. Reach me on <Inline href={profile.linkedin} icon={<FaLinkedin />}>LinkedIn</Inline>,{' '}
+          I design agents for <B>reliability</B>: deterministic logic where correctness matters, LLMs where they add
+          value, and regression tests on every change.
+        </p>
+        <p>
+          I'm an {now?.role} at <B>{now?.org}</B> in <B>🇮🇳 Ahmedabad, India</B>, open to new collaborations. Reach me
+          on <Inline href={profile.linkedin} icon={<FaLinkedin />}>LinkedIn</Inline>,{' '}
           <Inline href={profile.instagram} icon={<FaInstagram />}>IG</Inline>, and via{' '}
           <Inline href={`mailto:${profile.email}`} icon={<Mail className="size-[0.95em]" />}>email</Inline>, read my{' '}
           <Inline href={profile.resume} icon={<FileText className="size-[0.95em]" />}>resume</Inline>, or check out my

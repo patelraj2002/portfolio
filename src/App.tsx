@@ -1,17 +1,89 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { motion } from 'motion/react'
-import { skills } from '@/content'
+import { stack } from '@/content'
+import { posts } from '@/posts'
 import { Activity } from '@/site/Activity'
-import { Experience } from '@/site/Experience'
+import { BlogIndex, PostList, PostPage } from '@/site/Blog'
+import { Education, Experience } from '@/site/Experience'
 import { Footer } from '@/site/Footer'
 import { Header } from '@/site/Header'
 import { Hero } from '@/site/Hero'
 import { Palette } from '@/site/Palette'
 import { Projects } from '@/site/Projects'
+import { blogHref, parse, useHash } from '@/site/route'
 import { Section } from '@/site/Section'
+
+function Stack() {
+  return (
+    <div className="space-y-5">
+      {stack.map((g, gi) => (
+        <div key={g.group} className="grid gap-2 sm:grid-cols-[8.5rem_1fr] sm:gap-5">
+          <h3 className="pt-1 font-mono text-[0.72rem] text-fg-3">{g.group}</h3>
+          <ul className="flex flex-wrap gap-1.5">
+            {g.items.map((s, i) => (
+              <motion.li
+                key={s}
+                initial={{ opacity: 0, y: 6 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: gi * 0.05 + i * 0.03, duration: 0.4 }}
+                className="rounded-md border border-line px-2 py-0.5 font-mono text-[0.72rem] text-fg-2 transition-colors hover:border-fg-3 hover:text-fg"
+              >
+                {s}
+              </motion.li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Home() {
+  return (
+    <>
+      <Hero />
+
+      <Section id="activity" label="GitHub activity" note="A year of commits, day by day.">
+        <Activity />
+      </Section>
+
+      <Section
+        id="blog"
+        label="Latest posts"
+        action={
+          <a href={blogHref} className="font-mono text-[0.72rem] text-fg-3 hover:text-fg">
+            See all
+          </a>
+        }
+      >
+        <PostList limit={3} />
+      </Section>
+
+      <Section id="work" label="Selected projects" note="Open one to see how it works.">
+        <Projects />
+      </Section>
+
+      <Section id="experience" label="Experience" note="Where I've worked.">
+        <Experience />
+      </Section>
+
+      <Section id="stack" label="Stack" note="What I build with.">
+        <Stack />
+      </Section>
+
+      <Section id="education" label="Education">
+        <Education />
+      </Section>
+    </>
+  )
+}
 
 export default function App() {
   const [palette, setPalette] = useState(false)
+  const hash = useHash()
+  const route = parse(hash)
+  const key = route.page === 'post' ? `post-${route.slug}` : route.page
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -29,6 +101,26 @@ export default function App() {
     document.documentElement.style.overflow = palette ? 'hidden' : ''
   }, [palette])
 
+  // A new page starts at the top; a "#section" link lands on its section once the home page is back.
+  useLayoutEffect(() => {
+    if (route.page !== 'home') window.scrollTo({ top: 0 })
+    else {
+      const id = hash.slice(1)
+      if (id && id !== 'top') document.getElementById(id)?.scrollIntoView({ block: 'start' })
+      else if (id === 'top') window.scrollTo({ top: 0 })
+    }
+    // Only when the page itself changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key])
+
+  useEffect(() => {
+    const titles = { home: 'Raj Chovatiya · AI Engineer', blog: 'Blog · Raj Chovatiya' }
+    document.title =
+      route.page === 'post'
+        ? `${posts.find((p) => p.slug === route.slug)?.title ?? 'Post'} · Raj Chovatiya`
+        : titles[route.page]
+  }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
+
   return (
     <>
       <a
@@ -38,37 +130,10 @@ export default function App() {
         Skip to content
       </a>
       <Header onPalette={() => setPalette(true)} />
-      <main className="mx-auto max-w-[40rem] px-5">
-        <Hero />
-
-        <Section id="activity" label="GitHub activity" note="A year of commits, day by day.">
-          <Activity />
-        </Section>
-
-        <Section id="work" label="Selected projects" note="Open one to see how it works.">
-          <Projects />
-        </Section>
-
-        <Section id="experience" label="Experience" note="Where I've worked.">
-          <Experience />
-        </Section>
-
-        <Section id="stack" label="Stack" note="Tools I reach for most.">
-          <ul className="flex flex-wrap gap-2">
-            {skills.map((s, i) => (
-              <motion.li
-                key={s}
-                initial={{ opacity: 0, y: 6 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.04, duration: 0.4 }}
-                className="rounded-md border border-line px-2.5 py-1 font-mono text-[0.75rem] text-fg-2 transition-colors hover:border-fg-3 hover:text-fg"
-              >
-                {s}
-              </motion.li>
-            ))}
-          </ul>
-        </Section>
+      <main className="mx-auto max-w-[40rem] px-5" key={key}>
+        {route.page === 'home' && <Home />}
+        {route.page === 'blog' && <BlogIndex />}
+        {route.page === 'post' && <PostPage slug={route.slug} />}
       </main>
       <Footer />
       <Palette open={palette} onClose={() => setPalette(false)} />

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Plus } from 'lucide-react'
-import { projects } from '@/content'
+import { featuredCount, projects } from '@/content'
 import { cn } from '@/lib/utils'
 
 /** Other parts of the page ask for a project to open with this event. */
@@ -11,10 +11,12 @@ export const projectId = (index: number) => `project-${index + 1}`
 
 export function Projects() {
   const [open, setOpen] = useState<number | null>(null)
+  const [all, setAll] = useState(false)
 
   useEffect(() => {
     const on = (e: Event) => {
       const i = (e as CustomEvent<number>).detail
+      if (i >= featuredCount) setAll(true)
       setOpen(i)
       requestAnimationFrame(() => document.getElementById(projectId(i))?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
     }
@@ -22,9 +24,11 @@ export function Projects() {
     return () => window.removeEventListener(OPEN_PROJECT, on)
   }, [])
 
+  const shown = all ? projects : projects.slice(0, featuredCount)
   return (
+    <>
     <ul className="divide-y divide-line border-b border-line">
-      {projects.map((p, i) => {
+      {shown.map((p, i) => {
         const isOpen = open === i
         return (
           <li key={p.title} id={projectId(i)}>
@@ -134,5 +138,15 @@ export function Projects() {
         )
       })}
     </ul>
+    {projects.length > featuredCount && (
+      <button
+        type="button"
+        onClick={() => setAll((a) => !a)}
+        className="mt-4 font-mono text-[0.72rem] text-fg-3 underline decoration-line underline-offset-4 transition-colors hover:text-fg"
+      >
+        {all ? 'Show fewer' : `See all ${projects.length} projects`}
+      </button>
+    )}
+    </>
   )
 }

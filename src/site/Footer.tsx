@@ -6,9 +6,10 @@ const col = [
     title: 'General',
     links: [
       { label: 'Home', href: '#top' },
+      { label: 'Blog', href: '#/blog' },
       { label: 'Projects', href: '#work' },
       { label: 'Experience', href: '#experience' },
-      { label: 'Stack', href: '#stack' },
+      { label: 'Education', href: '#education' },
     ],
   },
   {
@@ -44,7 +45,7 @@ export function Footer() {
           <a href="#top" className="text-[0.95rem] font-medium text-fg">
             {profile.name}
           </a>
-          <p className="mt-2 text-[0.85rem] leading-6 text-fg-2">I build scalable AI systems & seamless digital experiences.</p>
+          <p className="mt-2 text-[0.85rem] leading-6 text-fg-2">Notes and work from building AI agents, voice systems and RAG.</p>
           <div className="mt-4 flex gap-1">
             {social.map(({ label, href, icon: Icon }) => (
               <a

@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa6'
-import { ArrowUpRight, Briefcase, Copy, FileText, FolderGit2, Home, Layers, Mail, Moon, Phone, Search, Sparkles } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Briefcase, GraduationCap, Newspaper, Copy, FileText, FolderGit2, Home, Layers, Mail, Moon, Phone, Search, Sparkles } from 'lucide-react'
 import { profile, projects } from '@/content'
+import { posts } from '@/posts'
+import { blogHref, postHref } from './route'
 import { cn } from '@/lib/utils'
 import { openProject } from './Projects'
 import { toggleTheme } from './theme'
@@ -19,6 +21,11 @@ type Item = {
 }
 
 const scrollTo = (id: string) => {
+  // On a blog page the sections aren't there yet: go home and let the app land on the section.
+  if (window.location.hash.startsWith('#/')) {
+    window.location.hash = id
+    return
+  }
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (id === 'top') window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
   else document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
@@ -32,7 +39,18 @@ function buildItems(): Item[] {
     { id: 'n-activity', group: 'Navigation', label: 'GitHub activity', hint: 'A year of commits', icon: <Sparkles className="size-4" />, run: () => scrollTo('activity') },
     { id: 'n-work', group: 'Navigation', label: 'Projects', hint: 'Selected work', icon: <FolderGit2 className="size-4" />, run: () => scrollTo('work') },
     { id: 'n-exp', group: 'Navigation', label: 'Experience', hint: 'Where I have worked', icon: <Briefcase className="size-4" />, run: () => scrollTo('experience') },
-    { id: 'n-stack', group: 'Navigation', label: 'Stack', hint: 'Tools I use', icon: <Layers className="size-4" />, run: () => scrollTo('stack') },
+    { id: 'n-stack', group: 'Navigation', label: 'Stack', hint: 'What I build with', icon: <Layers className="size-4" />, run: () => scrollTo('stack') },
+    { id: 'n-edu', group: 'Navigation', label: 'Education', hint: 'Degrees and certifications', icon: <GraduationCap className="size-4" />, run: () => scrollTo('education') },
+    { id: 'n-blog', group: 'Navigation', label: 'Blog', hint: 'Notes from building AI systems', icon: <Newspaper className="size-4" />, run: () => (window.location.hash = blogHref) },
+    ...posts.map((p) => ({
+      id: `b-${p.slug}`,
+      group: 'Blog posts',
+      label: p.title,
+      hint: p.summary,
+      keywords: p.tags.join(' '),
+      icon: <BookOpen className="size-4" />,
+      run: () => (window.location.hash = postHref(p.slug)),
+    })),
     ...projects.map((p, n) => ({
       id: `p-${n}`,
       group: 'Projects',
