@@ -41,8 +41,8 @@ const ext = (href: string) => (/^(https?:|\.?\/media)/.test(href) || href.includ
 export function Footer() {
   return (
     <footer className="mt-28 border-t border-line">
-      <div className="mx-auto grid max-w-[40rem] gap-10 px-5 py-12 sm:grid-cols-[1.3fr_repeat(3,1fr)]">
-        <div>
+      <div className="mx-auto grid max-w-[40rem] grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 sm:grid-cols-[1.3fr_repeat(3,1fr)]">
+        <div className="col-span-2 sm:col-span-1">
           <a href="#top" className="text-[0.95rem] font-medium text-fg">
             {profile.name}
           </a>
