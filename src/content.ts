@@ -268,7 +268,7 @@ export const projects: Project[] = [
       "When the difference crosses a set threshold, an alert goes out",
     ],
     tags: ['TensorFlow', 'Autoencoder', 'PaDiM', 'Docker'],
-    images: [img('p1-1', 1600, 1063), img('p1-2', 1500, 500), img('p1-3', 408, 442)],
+    images: [img('p1-1', 2235, 1485), img('p1-2', 1500, 500), img('p1-3', 408, 442)],
   },
   {
     title: 'NeuralBlack: Medical Diagnostics AI',
@@ -282,7 +282,7 @@ export const projects: Project[] = [
       "The result shows in real time",
     ],
     tags: ['PyTorch', 'Computer Vision', 'ResNet50', 'Healthcare'],
-    images: [img('p2-1', 512, 512), img('p2-2', 1321, 1101), img('p2-3', 1600, 806), img('p2-4', 387, 278)],
+    images: [img('p2-1', 512, 512), img('p2-2', 1321, 1101), img('p2-3', 1920, 967), img('p2-4', 387, 278)],
   },
   {
     title: 'YouTube Content Analysis Platform',
@@ -326,7 +326,7 @@ export const projects: Project[] = [
       "A chart shows how often each object appeared",
     ],
     tags: ['YOLOv5', 'Object Detection', 'Automation'],
-    images: [img('p5-1', 1600, 900), img('p5-2', 1600, 900)],
+    images: [img('p5-1', 1920, 1080), img('p5-2', 1920, 1080)],
   },
   {
     title: 'Model Comparison & Deployment',

@@ -8,6 +8,7 @@ import { Education, Experience } from '@/site/Experience'
 import { Footer } from '@/site/Footer'
 import { Header } from '@/site/Header'
 import { Hero } from '@/site/Hero'
+import { About } from '@/site/About'
 import { Lightbox } from '@/site/Lightbox'
 import { Palette } from '@/site/Palette'
 import { ProjectPage } from '@/site/ProjectPage'
@@ -45,6 +46,10 @@ function Home() {
   return (
     <>
       <Hero />
+
+      <Section id="about" label="About">
+        <About />
+      </Section>
 
       <Section id="activity" label="GitHub activity" note="A year of commits, day by day.">
         <Activity />
