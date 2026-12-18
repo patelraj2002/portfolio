@@ -3,7 +3,6 @@
 @import '@fontsource/instrument-serif/400-italic.css';
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
-@import '@fontsource-variable/caveat';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -11,161 +10,98 @@
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
-  --font-hand: 'Caveat Variable', cursive;
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-card: var(--card);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
   --color-line: var(--line);
-  --color-line-2: var(--line-2);
-  --color-ac: var(--ac);
-  --color-ac-2: var(--ac-2);
-  --color-ac-3: var(--ac-3);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-marquee: marquee 26s linear infinite;
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
 }
 
-/* Paper and ink. The theme switch adds .dark to <html>. */
+/* Quiet paper in light, near-black in dark. The theme switch adds .dark to <html>. */
 :root {
-  --paper: #f3f1ec;
-  --paper-2: #e9e6de;
-  --card: #fbfaf7;
-  --ink: #151413;
-  --ink-2: #55524c;
-  --ink-3: #8d8980;
-  --line: rgb(21 20 19 / 0.13);
-  --line-2: rgb(21 20 19 / 0.055);
-  --ac: #f2490c;
-  --ac-2: #ff9a3d;
-  --ac-3: #ffd23f;
+  --bg: #f8f9fa;
+  --panel: #eff0f2;
+  --fg: #141414;
+  --fg-2: #4a4b4e;
+  --fg-3: #8a8b8f;
+  --line: rgb(20 20 20 / 0.1);
+  --cell-0: #e7e8ea;
+  --cell-1: #cfd0d3;
+  --cell-2: #a9aaae;
+  --cell-3: #707175;
+  --cell-4: #2c2d30;
+  color-scheme: light;
 }
 .dark {
-  --paper: #0f0f0e;
-  --paper-2: #171715;
-  --card: #1c1c1a;
-  --ink: #efece5;
-  --ink-2: #aaa69d;
-  --ink-3: #6f6c65;
-  --line: rgb(239 236 229 / 0.13);
-  --line-2: rgb(239 236 229 / 0.055);
+  --bg: #0e0e0e;
+  --panel: #161616;
+  --fg: #f2f2f2;
+  --fg-2: #a3a3a3;
+  --fg-3: #6b6b6b;
+  --line: rgb(242 242 242 / 0.1);
+  --cell-0: #1d1d1d;
+  --cell-1: #2e2e2e;
+  --cell-2: #4b4b4b;
+  --cell-3: #8a8a8a;
+  --cell-4: #d9d9d9;
+  color-scheme: dark;
 }
-
-/* One loud accent at a time, each with two companions for the orb and gradients. */
-:root[data-accent='cobalt'] { --ac: #1f4fff; --ac-2: #5ba8ff; --ac-3: #a8f0ff; }
-:root[data-accent='magenta'] { --ac: #d1149b; --ac-2: #ff6fd8; --ac-3: #8a5cff; }
-:root[data-accent='forest'] { --ac: #138a4a; --ac-2: #6fd88a; --ac-3: #d8f26b; }
-:root[data-accent='violet'] { --ac: #6a3cff; --ac-2: #c08bff; --ac-3: #ff7ab8; }
-.dark[data-accent='cobalt'] { --ac: #4d74ff; }
-.dark[data-accent='forest'] { --ac: #2fbf6c; }
-.dark[data-accent='violet'] { --ac: #8664ff; }
 
 html {
-  background: var(--paper);
+  background: var(--bg);
   scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
   -webkit-tap-highlight-color: transparent;
-  scroll-padding-top: 5rem;
 }
 body {
-  @apply bg-paper font-sans text-ink antialiased;
-  overflow-x: clip;
-  transition: background-color 0.4s, color 0.4s;
+  @apply bg-bg font-sans text-fg antialiased;
+  transition: background-color 0.3s, color 0.3s;
 }
-::selection { background: var(--ac); color: #fff; }
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
 
-/* Film grain over everything. */
+/* Fine grain, as on printed paper. */
 body::after {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 90;
-  opacity: 0.09;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.dark body::after { mix-blend-mode: screen; opacity: 0.05; filter: invert(1); }
-
-/* Faint graph paper. */
-@utility graph-paper {
-  background-image:
-    linear-gradient(to right, var(--line-2) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line-2) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-@utility dotted-leader {
-  background-image: radial-gradient(circle, var(--ink-3) 1px, transparent 1.2px);
-  background-size: 6px 6px;
-  background-position: 0 70%;
-  background-repeat: repeat-x;
-}
-@utility hatch {
-  background-image: repeating-linear-gradient(135deg, currentColor 0 1px, transparent 1px 6px);
+.dark body::after {
+  opacity: 0.07;
 }
 
-/* Theme and accent changes run as view transitions. */
+/* Small mono caps used for section labels. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
 ::view-transition-old(root),
-::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-}
-
-/* Brushed chrome for the one or two buttons that matter. */
-@utility chrome {
-  color: #161616;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0) 45%),
-    linear-gradient(180deg, #f2f2f0, #b4b4b1 55%, #d6d6d3);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    inset 0 -1px 0 rgb(0 0 0 / 0.25),
-    0 0 0 1px rgb(0 0 0 / 0.18),
-    0 1px 2px rgb(0 0 0 / 0.25),
-    0 10px 26px -10px var(--ac);
-}
-/* A key on a keyboard. */
-@utility keycap {
-  background: linear-gradient(180deg, var(--card), var(--paper-2));
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.6),
-    0 0 0 1px var(--line),
-    0 4px 0 0 var(--line),
-    0 6px 14px -6px rgb(0 0 0 / 0.25);
-}
-
-.orb-core { animation: orb-pulse 3.2s ease-in-out infinite; }
-.orb-spark { opacity: 0; animation: orb-spark 4.5s ease-in-out infinite; }
-@keyframes orb-pulse { 50% { transform: scale(1.12); opacity: 0.8; } }
-@keyframes orb-spark {
-  0% { opacity: 0; transform: translateY(10px); }
-  40% { opacity: 0.9; }
-  100% { opacity: 0; transform: translateY(-40px); }
-}
-.mesh-a { animation: mesh-a 22s ease-in-out infinite alternate; }
-.mesh-b { animation: mesh-b 26s ease-in-out infinite alternate; }
-.mesh-c { animation: mesh-c 30s ease-in-out infinite alternate; }
-@keyframes mesh-a { to { transform: translate(18%, 12%) scale(1.1); } }
-@keyframes mesh-b { to { transform: translate(-20%, 10%) scale(0.9); } }
-@keyframes mesh-c { to { transform: translate(10%, -18%) scale(1.15); } }
-
-/* Radar sweep on the Mitoo Radar cover. */
-@keyframes sweep {
-  to {
-    transform: rotate(360deg);
+  html {
+    scroll-behavior: auto;
   }
-}
-.sweep {
-  animation: sweep 3.2s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .sweep {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

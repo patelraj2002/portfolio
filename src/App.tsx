@@ -1,54 +1,77 @@
-import { MotionConfig } from 'motion/react'
-import { Corners } from '@/components/site/Corners'
-import { Cursor } from '@/components/site/Cursor'
-import { Island } from '@/components/site/Island'
-import { Label } from '@/components/site/bits'
-import { type TocItem, ZigzagToc } from '@/components/site/ZigzagToc'
-import { projects } from '@/content'
-import { About } from '@/sections/About'
-import { Contact } from '@/sections/Contact'
-import { Experience } from '@/sections/Experience'
-import { Hero } from '@/sections/Hero'
-import { Work } from '@/sections/Work'
-
-const toc: TocItem[] = [
-  { id: 'about', label: 'About', depth: 2 },
-  { id: 'spec', label: 'Spec sheet', depth: 3 },
-  { id: 'stack', label: 'Stack', depth: 3 },
-  { id: 'work', label: 'Work', depth: 2 },
-  ...projects.map((p, i) => ({ id: `project-${i + 1}`, label: p.title.split(':')[0], depth: 3 as const })),
-  { id: 'experience', label: 'Experience', depth: 2 },
-  { id: 'contact', label: 'Contact', depth: 2 },
-]
+import { useEffect, useState } from 'react'
+import { motion } from 'motion/react'
+import { skills } from '@/content'
+import { Activity } from '@/site/Activity'
+import { Experience } from '@/site/Experience'
+import { Footer } from '@/site/Footer'
+import { Header } from '@/site/Header'
+import { Hero } from '@/site/Hero'
+import { Palette } from '@/site/Palette'
+import { Projects } from '@/site/Projects'
+import { Section } from '@/site/Section'
 
 export default function App() {
+  const [palette, setPalette] = useState(false)
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setPalette((o) => !o)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  // Keep the page still behind the palette.
+  useEffect(() => {
+    document.documentElement.style.overflow = palette ? 'hidden' : ''
+  }, [palette])
+
   return (
-    <MotionConfig reducedMotion="user">
-      <a className="sr-only z-[200] rounded-lg bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-4 focus:left-4" href="#about">
+    <>
+      <a
+        href="#work"
+        className="sr-only z-50 rounded bg-fg px-3 py-2 text-bg focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+      >
         Skip to content
       </a>
-      <Corners />
-      <Island />
-      <Cursor />
-      <main>
-        <div className="relative mx-auto max-w-[1440px] border-line min-[1460px]:border-x">
-          <Hero />
-          <div className="relative border-line border-t lg:grid lg:grid-cols-[15rem_1fr]">
-            <aside className="hidden border-line border-r lg:block">
-              <div className="sticky top-24 p-6">
-                <Label className="mb-5">On this page</Label>
-                <ZigzagToc items={toc} />
-              </div>
-            </aside>
-            <div className="min-w-0">
-              <About />
-              <Work />
-              <Experience />
-            </div>
-          </div>
-        </div>
-        <Contact />
+      <Header onPalette={() => setPalette(true)} />
+      <main className="mx-auto max-w-[40rem] px-5">
+        <Hero />
+
+        <Section id="activity" label="GitHub activity" note="A year of commits, day by day.">
+          <Activity />
+        </Section>
+
+        <Section id="work" label="Selected projects" note="Open one to see how it works.">
+          <Projects />
+        </Section>
+
+        <Section id="experience" label="Experience" note="Where I've worked.">
+          <Experience />
+        </Section>
+
+        <Section id="stack" label="Stack" note="Tools I reach for most.">
+          <ul className="flex flex-wrap gap-2">
+            {skills.map((s, i) => (
+              <motion.li
+                key={s}
+                initial={{ opacity: 0, y: 6 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.04, duration: 0.4 }}
+                className="rounded-md border border-line px-2.5 py-1 font-mono text-[0.75rem] text-fg-2 transition-colors hover:border-fg-3 hover:text-fg"
+              >
+                {s}
+              </motion.li>
+            ))}
+          </ul>
+        </Section>
       </main>
-    </MotionConfig>
+      <Footer />
+      <Palette open={palette} onClose={() => setPalette(false)} />
+    </>
   )
 }
