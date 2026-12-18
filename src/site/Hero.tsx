@@ -54,25 +54,6 @@ export function Hero() {
   const letters = profile.name.split('')
   return (
     <section id="top" className="pt-16 sm:pt-20">
-      <motion.a
-        href="#about"
-        aria-label="About Raj"
-        className="mb-5 inline-block"
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <picture>
-          <source srcSet="./media/img/me/raj-avatar.webp" type="image/webp" />
-          <img
-            src="./media/img/me/raj-avatar.jpg"
-            alt=""
-            width={160}
-            height={160}
-            className="size-14 rounded-full border border-line object-cover"
-          />
-        </picture>
-      </motion.a>
       <h1 className="font-serif text-[3.4rem] leading-[0.95] tracking-tight italic sm:text-[4.2rem]" aria-label={profile.name}>
         {letters.map((ch, i) => (
           <motion.span
