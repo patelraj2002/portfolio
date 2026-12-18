@@ -15,6 +15,7 @@ import { ProjectPage } from '@/site/ProjectPage'
 import { Projects } from '@/site/Projects'
 import { blogHref, parse, useHash } from '@/site/route'
 import { Section } from '@/site/Section'
+import { SideRail } from '@/site/SideRail'
 
 function Stack() {
   return (
@@ -47,17 +48,18 @@ function Home() {
     <>
       <Hero />
 
-      <Section id="about" label="About">
+      <Section id="about" label="About" margin="the part I care about most: it behaves the same tomorrow">
         <About />
       </Section>
 
-      <Section id="activity" label="GitHub activity" note="A year of commits, day by day.">
+      <Section id="activity" label="GitHub activity" note="A year of commits, day by day." margin="every square is a day of commits">
         <Activity />
       </Section>
 
       <Section
         id="blog"
         label="Latest posts"
+        margin="notes from building agents, voice and RAG"
         action={
           <a href={blogHref} className="font-mono text-[0.72rem] text-fg-3 hover:text-fg">
             See all
@@ -67,11 +69,11 @@ function Home() {
         <PostList limit={3} />
       </Section>
 
-      <Section id="work" label="Selected projects" note="Open one for the full story and photos.">
+      <Section id="work" label="Selected projects" note="Open one for the full story and photos." margin="Oryva is mine, built away from office work">
         <Projects />
       </Section>
 
-      <Section id="experience" label="Experience" note="Where I've worked.">
+      <Section id="experience" label="Experience" note="Where I've worked." margin="2.5+ years shipping LLM systems">
         <Experience />
       </Section>
 
@@ -145,6 +147,7 @@ export default function App() {
         {route.page === 'post' && <PostPage slug={route.slug} />}
         {route.page === 'project' && <ProjectPage slug={route.slug} />}
       </main>
+      {route.page === 'home' && <SideRail />}
       <Footer />
       <Palette open={palette} onClose={() => setPalette(false)} />
       <Lightbox />
