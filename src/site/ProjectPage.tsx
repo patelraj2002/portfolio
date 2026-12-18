@@ -76,6 +76,37 @@ export function ProjectPage({ slug }: { slug: string }) {
         <Cover slug={slug} title={p.title} />
       </div>
 
+      {p.useCase && (
+        <section className="mt-10">
+          <h2 className="eyebrow">The use case</h2>
+          <p className="mt-4 text-[1rem] leading-8 text-fg">{p.useCase}</p>
+        </section>
+      )}
+
+      {p.flow && p.flow.length > 0 && (
+        <section className="mt-10">
+          <h2 className="eyebrow">How it’s used</h2>
+          <ol className="mt-5 space-y-0">
+            {p.flow.map((step, n) => (
+              <motion.li
+                key={step}
+                className="relative flex gap-4 pb-6 last:pb-0"
+                initial={{ opacity: 0, x: -8 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: n * 0.08, duration: 0.45 }}
+              >
+                {n < p.flow!.length - 1 && <span aria-hidden className="absolute top-8 bottom-1 left-[13px] w-px bg-line" />}
+                <span className="grid size-7 shrink-0 place-items-center rounded-full border border-line bg-panel font-mono text-[0.7rem] text-fg-2">
+                  {n + 1}
+                </span>
+                <span className="pt-0.5 text-[0.92rem] leading-7 text-fg-2">{step}</span>
+              </motion.li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {cover && (
         <section className="mt-10 space-y-3">
           <h2 className="eyebrow">Screens</h2>
